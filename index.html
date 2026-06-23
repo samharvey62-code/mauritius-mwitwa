@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mwitwa in Mauritius — Jun 26 → Jul 2 '26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#13313a; --ink-2:#3d5b62; --sand:#fbf3e3; --sand-2:#f0e2c8;
+    --ocean:#0e93a8; --ocean-d:#0a6678; --saffron:#f0a93a; --saffron-d:#d98a1e;
+    --coral:#e8503f; --palm:#2f9e6b; --violet:#7a4ea8; --gold-l:#f6dca0;
+    --line:rgba(19,49,58,.13); --shadow:0 18px 40px rgba(12,38,44,.15);
+    --tag-culture:#7a4ea8; --tag-food:#c0742e; --tag-adrenaline:#e23b57;
+    --tag-snorkel:#0e93a8; --tag-nature:#2f9e6b; --tag-chill:#a18a5e; --tag-travel:#6b7280;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.disp{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.02em;line-height:1.0}
+  a{color:inherit}
+  .container{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* Mauritius flag band: red / blue / yellow / green */
+  .folk{height:16px;background:linear-gradient(180deg,#ea2839 0 25%,#1a206d 25% 50%,#ffd500 50% 75%,#00a551 75% 100%)}
+
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#102e3a 0%,#0e6478 46%,#0e93a8 100%);color:#eafaf8}
+  .hero svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+  .hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg,rgba(16,46,58,0) 40%,rgba(12,40,50,.4) 75%,rgba(10,32,40,.64) 100%)}
+  .medallion{position:absolute;top:7%;left:50%;transform:translateX(-50%);width:122px;height:122px;border-radius:50%;z-index:0;
+    background:radial-gradient(circle,#ffe9bd,#f0a93a 56%,#e07d2a 80%);box-shadow:0 0 80px 28px rgba(240,169,58,.42)}
+  .hero-inner{position:relative;z-index:3;padding:62px 22px 116px;text-align:center}
+  .eyebrow{font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--gold-l);margin-bottom:16px}
+  .hero h1{font-size:clamp(42px,9vw,100px);font-weight:800;text-shadow:0 4px 30px rgba(0,0,0,.3)}
+  .hero h1 .o{color:#ffd36b}
+  .hero .dates{margin-top:18px;font-size:clamp(16px,2.4vw,22px);font-weight:600;color:#e6fbf8}
+  .hero .sub{margin:14px auto 0;max-width:52ch;color:#d6f4f0;font-size:16px}
+  .crewtag{display:inline-flex;gap:9px;align-items:center;margin-top:24px;background:rgba(10,34,42,.5);border:1px solid rgba(246,220,160,.5);
+    padding:9px 18px;border-radius:40px;font-weight:600;font-size:14px;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(8,28,34,.32);text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .hero-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .hstat{background:rgba(10,34,42,.52);border:1px solid rgba(246,220,160,.42);border-radius:14px;padding:14px 20px;min-width:120px;
+    backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(8,28,34,.32)}
+  .hstat b{display:block;font-family:"Bricolage Grotesque";font-size:30px;font-weight:800;color:#ffd36b;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+  .hstat span{font-size:12.5px;letter-spacing:.05em;color:#e8faf6;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+
+  .route{background:#0c2630;color:#eafaf8;padding:22px 0}
+  .route-scroll{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .route-scroll::-webkit-scrollbar{height:6px}
+  .route-scroll::-webkit-scrollbar-thumb{background:rgba(246,220,160,.4);border-radius:4px}
+  .stop{flex:0 0 auto;text-align:center}
+  .stop .dot{font-size:22px}
+  .stop .nm{font-family:"Bricolage Grotesque";font-weight:700;font-size:16px;margin-top:2px}
+  .stop .nights{font-size:12px;color:var(--gold-l)}
+  .leg{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;color:#ffd36b;font-size:12px;font-weight:600;padding:0 4px;min-width:62px}
+  .leg .ln{width:100%;height:2px;background:repeating-linear-gradient(90deg,#ffd36b 0 6px,transparent 6px 11px);margin-bottom:4px}
+
+  nav{position:sticky;top:0;z-index:40;background:rgba(251,243,227,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;gap:6px;align-items:center;padding:10px 22px;max-width:1080px;margin:0 auto;overflow-x:auto}
+  .nav-inner .brand{font-family:"Bricolage Grotesque";font-weight:800;margin-right:auto;font-size:16px;white-space:nowrap}
+  .nav-inner a{text-decoration:none;font-weight:600;font-size:14px;color:var(--ink-2);padding:8px 14px;border-radius:9px;white-space:nowrap;transition:.15s}
+  .nav-inner a:hover{background:var(--sand-2)}
+  .nav-inner a.on{background:var(--ocean-d);color:#fff}
+
+  section{padding:62px 0}
+  .sec-head{margin-bottom:30px}
+  .sec-head .kick{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12.5px;color:var(--coral)}
+  .sec-head h2{font-size:clamp(30px,5vw,46px);font-weight:800;margin-top:8px}
+  .sec-head p{margin-top:10px;color:var(--ink-2);max-width:64ch;font-size:16.5px}
+
+  .note{background:linear-gradient(120deg,#fdf1dd,#fbe7d4);border:1px solid #f0cfa3;border-left:6px solid var(--saffron);
+    border-radius:14px;padding:18px 20px;margin-bottom:30px;font-size:15px;color:#5a4326}
+  .note b{color:#9a5a13}
+
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:30px;position:sticky;top:54px;z-index:20;padding:6px 0}
+  .chip{cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:30px;padding:8px 16px;font-weight:600;font-size:13.5px;
+    display:flex;align-items:center;gap:7px;transition:.15s;color:var(--ink-2)}
+  .chip .sw{width:11px;height:11px;border-radius:50%}
+  .chip:hover{border-color:var(--ink-2)}
+  .chip.off{opacity:.4}
+  .chip.allchip{background:var(--ink);color:var(--sand);border-color:var(--ink)}
+  .chip.allchip.off{opacity:.4}
+
+  .act-banner{display:flex;align-items:baseline;gap:14px;margin:8px 0 26px;padding-bottom:14px;border-bottom:3px solid var(--ink)}
+  .act-banner .num{font-family:"Bricolage Grotesque";font-weight:800;font-size:54px;color:var(--sand-2);-webkit-text-stroke:2px var(--ink);line-height:.8}
+  .act-banner h3{font-size:clamp(22px,4vw,32px);font-weight:800}
+  .act-banner .meta{margin-left:auto;font-weight:600;color:var(--ink-2);font-size:14px;text-align:right;white-space:nowrap}
+
+  .day{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:18px;overflow:hidden;box-shadow:var(--shadow);
+    transition:opacity .25s, transform .25s;border-left:6px solid var(--ocean)}
+  .day.hide{display:none}
+  .day-top{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;flex-wrap:wrap}
+  .daynum{flex:0 0 auto;text-align:center;background:var(--ocean-d);color:#fff;border-radius:13px;padding:10px 14px;min-width:74px}
+  .daynum .d{font-family:"Bricolage Grotesque";font-weight:800;font-size:24px;line-height:1;color:#ffd36b}
+  .daynum .wd{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);margin-top:3px}
+  .daynum .mo{font-size:12px;color:#d6f4f0}
+  .day-headtext{flex:1 1 320px;min-width:240px}
+  .day-loc{font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ocean-d);display:flex;align-items:center;gap:6px}
+  .day-headtext h4{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(20px,3vw,27px);margin:5px 0 8px}
+  .day-headtext .blurb{color:var(--ink-2);font-size:15.5px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .tag{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:20px;color:#fff}
+
+  .moves{padding:0 24px 8px 24px}
+  .move{display:flex;gap:13px;padding:13px 0;border-top:1px dashed var(--line)}
+  .move .mi{flex:0 0 auto;font-size:22px;width:30px;text-align:center}
+  .move .mt b{font-weight:700}
+  .move .mt{font-size:15.5px}
+  .day-foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:14px 24px 20px;background:var(--sand);border-top:1px solid var(--line)}
+  .tip{flex:1 1 320px;font-size:14px;color:var(--ink-2)}
+  .tip b{color:var(--coral)}
+  .blinks{display:flex;gap:8px;flex-wrap:wrap}
+  .blink{text-decoration:none;font-weight:700;font-size:13px;background:#fff;border:1.5px solid var(--ink);border-radius:9px;padding:7px 13px;transition:.15s}
+  .blink:hover{background:var(--ink);color:var(--sand)}
+  .blink::after{content:" ↗";font-weight:400}
+
+  .book{background:#0c2630;color:#eafaf8}
+  .book .sec-head h2{color:#fff}
+  .book .sec-head .kick{color:#ffd36b}
+  .book .sec-head p{color:#d6f4f0}
+  .progress-wrap{background:rgba(255,255,255,.12);border-radius:30px;height:16px;overflow:hidden;margin:6px 0 4px;border:1px solid rgba(246,220,160,.3)}
+  .progress-wrap>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ocean),#ffd36b);transition:width .4s}
+  .progress-label{font-weight:700;font-size:14px;color:#ffd36b;margin-bottom:22px}
+  .checklist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:720px){.checklist{grid-template-columns:1fr}}
+  .check{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(246,220,160,.16);
+    border-radius:13px;padding:15px 17px;cursor:pointer;transition:.15s}
+  .check:hover{background:rgba(255,255,255,.11)}
+  .check .box{flex:0 0 auto;width:26px;height:26px;border-radius:7px;border:2px solid #ffd36b;display:flex;align-items:center;justify-content:center;font-weight:800;transition:.15s;color:transparent}
+  .check.done .box{background:#ffd36b;color:#0c2630}
+  .check .ct b{display:block;font-family:"Bricolage Grotesque";font-weight:700;font-size:15.5px}
+  .check.done .ct b{text-decoration:line-through;opacity:.7}
+  .check .ct span{font-size:13.5px;color:#d6f4f0}
+  .urgent{color:#ffd36b;font-weight:700;font-size:12px;letter-spacing:.05em}
+
+  .tipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.tipgrid{grid-template-columns:1fr}}
+  .tcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .tcard.flag{border-left:6px solid var(--coral)}
+  .tcard .ic{font-size:30px}
+  .tcard h4{font-family:"Bricolage Grotesque";font-weight:800;font-size:18px;margin:10px 0 6px}
+  .tcard p{font-size:14.5px;color:var(--ink-2)}
+  .tcard p b{color:var(--ink)}
+
+  footer{background:var(--ink);color:#b7ccce;padding:46px 0 60px;font-size:13.5px}
+  footer h4{font-family:"Bricolage Grotesque";color:var(--sand);font-weight:800;font-size:18px;margin-bottom:10px}
+  footer a{color:var(--gold-l);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .srcs{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px}
+  .disclaim{margin-top:26px;color:#82979a;font-size:12.5px;max-width:74ch}
+  .sign{margin-top:18px;font-size:14px;color:#d6f4f0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="medallion"></div>
+  <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36c6cf"/><stop offset="1" stop-color="#13a3ad"/></linearGradient>
+      <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#149db0"/><stop offset="1" stop-color="#0c7286"/></linearGradient>
+    </defs>
+    <!-- water -->
+    <path fill="url(#w2)" d="M0 332 Q300 308 600 332 T1200 332 L1200 420 L0 420 Z" opacity=".92"/>
+    <path fill="url(#w1)" d="M0 372 Q300 350 600 372 T1200 372 L1200 420 L0 420 Z"/>
+    <!-- sandbank -->
+    <ellipse cx="600" cy="338" rx="190" ry="22" fill="#f3e6c6"/>
+    <ellipse cx="600" cy="334" rx="150" ry="14" fill="#fbf2da"/>
+    <!-- palm -->
+    <g transform="translate(470,334)">
+      <path d="M0 0 C-4 -32 -6 -54 -2 -78" stroke="#7a5a32" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M-2 -78 C-28 -92 -52 -90 -72 -76 C-48 -84 -24 -82 -2 -78 Z" fill="#1d7a5f"/>
+      <path d="M-2 -78 C24 -94 50 -94 72 -78 C48 -86 22 -84 -2 -78 Z" fill="#1f8a6b"/>
+      <path d="M-2 -78 C-16 -104 -14 -126 0 -142 C-6 -120 -4 -100 -2 -78 Z" fill="#239a76"/>
+      <path d="M-2 -78 C16 -102 40 -112 62 -110 C40 -102 18 -94 -2 -78 Z" fill="#1d7a5f"/>
+    </g>
+    <!-- dodo silhouette (Mauritius' endemic emblem) -->
+    <g transform="translate(596,322)" fill="#0d2a31">
+      <ellipse cx="6" cy="30" rx="14" ry="11"/>            <!-- tail puff -->
+      <ellipse cx="42" cy="40" rx="40" ry="31"/>           <!-- body -->
+      <circle cx="86" cy="12" r="14"/>                      <!-- head -->
+      <path d="M97 6 q24 1 26 19 q-3 10 -15 9 q-1 -16 -13 -22 Z"/>  <!-- hooked beak -->
+      <rect x="34" y="68" width="6" height="22"/>           <!-- leg -->
+      <rect x="52" y="68" width="6" height="22"/>           <!-- leg -->
+      <path d="M28 90 h18 M46 90 h18" stroke="#0d2a31" stroke-width="5"/>  <!-- feet -->
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div class="eyebrow">Option five · The rainbow island 🌈</div>
+    <h1>Mwitwa in<br><span class="o">Mauritius</span></h1>
+    <div class="dates">26 June → 2 July 2026 · 6 nights · reefs, rum &amp; seven-coloured earth 🇲🇺</div>
+    <p class="sub">Freefall over a turquoise lagoon, snorkel a coral marine park, taste a Creole curry you cooked yourself, and stand where five cultures meet. The one place your whole wishlist is real.</p>
+    <div class="crewtag">👩‍⚕️ Solo, fearless &amp; very well-earned — Dr Mwitwa Kafula</div>
+    <div class="hero-stats">
+      <div class="hstat"><b>6</b><span>nights on island</span></div>
+      <div class="hstat"><b>🪂</b><span>real skydiving</span></div>
+      <div class="hstat"><b>🐠</b><span>coral lagoons</span></div>
+      <div class="hstat"><b>🌈</b><span>5 cultures</span></div>
+    </div>
+  </div>
+</header>
+<div class="folk"></div>
+
+<div class="route">
+  <div class="container">
+    <div class="route-scroll">
+      <div class="stop"><div class="dot">✈️</div><div class="nm">MRU airport</div><div class="nights">land</div></div>
+      <div class="leg"><div class="ln"></div>transfer</div>
+      <div class="stop"><div class="dot">🏝️</div><div class="nm">Coast base</div><div class="nights">6 nights</div></div>
+      <div class="leg"><div class="ln"></div>day trips</div>
+      <div class="stop"><div class="dot">🪂</div><div class="nm">North lagoons</div><div class="nights">skydive</div></div>
+      <div class="leg"><div class="ln"></div>inland</div>
+      <div class="stop"><div class="dot">🌈</div><div class="nm">Chamarel</div><div class="nights">culture</div></div>
+      <div class="leg"><div class="ln"></div>capital</div>
+      <div class="stop"><div class="dot">🛕</div><div class="nm">Port Louis</div><div class="nights">market</div></div>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <span class="brand">🦤 Mauritius '26</span>
+    <a href="#act1" class="navlink">Act I · The Lagoon</a>
+    <a href="#act2" class="navlink">Act II · Sky &amp; Jungle</a>
+    <a href="#act3" class="navlink">Act III · Five Cultures</a>
+    <a href="#book" class="navlink">Book Ahead</a>
+    <a href="#tips" class="navlink">Solo Survival Kit</a>
+  </div>
+</nav>
+
+<section id="itinerary">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kick">The Plan</div>
+      <h2>Day by day</h2>
+      <p>Three acts: ease into the coral lagoon, throw yourself out of a plane and through the jungle, then dive into the island's extraordinary Creole-Indian-Chinese-French culture. Filter by what you fancy — tap a chip to dim the rest.</p>
+    </div>
+
+    <div class="note">
+      <b>Why Mauritius is the "all of it" option:</b> alone on your shortlist, it makes your <i>whole</i> wishlist genuinely real — <b>actual skydiving</b> (Skydive Mauritius, the standout), proper <b>coral-reef snorkelling</b>, <b>ziplining, quad-biking, parasailing</b>, Creole <b>cooking classes</b>, and a deep multicultural <b>local culture</b> all in one small island. Honest notes: late June is the <b>austral winter / dry season</b> — lovely and sunny but <b>cooler (~24°C) and breezy</b> on the south &amp; east, so we favour west/north lagoons and mornings; and <b>Casela's quad is currently suspended</b>, so quads run at La Vallée des Couleurs instead. More in the <a href="#tips" style="color:#9a5a13;font-weight:700">Solo Survival Kit</a>.
+    </div>
+
+    <div class="filters" id="filters">
+      <div class="chip allchip" data-tag="all">All days</div>
+      <div class="chip" data-tag="culture"><span class="sw" style="background:var(--tag-culture)"></span>Culture</div>
+      <div class="chip" data-tag="food"><span class="sw" style="background:var(--tag-food)"></span>Food &amp; cooking</div>
+      <div class="chip" data-tag="adrenaline"><span class="sw" style="background:var(--tag-adrenaline)"></span>Adrenaline</div>
+      <div class="chip" data-tag="snorkel"><span class="sw" style="background:var(--tag-snorkel)"></span>Snorkel &amp; reef</div>
+      <div class="chip" data-tag="nature"><span class="sw" style="background:var(--tag-nature)"></span>Nature</div>
+      <div class="chip" data-tag="chill"><span class="sw" style="background:var(--tag-chill)"></span>Chill</div>
+      <div class="chip" data-tag="travel"><span class="sw" style="background:var(--tag-travel)"></span>Travel</div>
+    </div>
+
+    <div id="acts"></div>
+  </div>
+</section>
+
+<section id="book" class="book">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kick">Don't get caught out</div>
+      <h2>Sort before you fly</h2>
+      <p>Winter is a popular dry-season window — the skydive, catamaran days and adventure parks fill up. Lock these in — tap to tick them off (saved on this device).</p>
+    </div>
+    <div class="progress-wrap"><i id="progBar"></i></div>
+    <div class="progress-label" id="progLabel">0 of 0 sorted</div>
+    <div class="checklist" id="checklist"></div>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kick">Local knowledge, just for you</div>
+      <h2>The solo survival kit</h2>
+      <p>The bits the brochures skip — so you arrive knowing how the place actually works, and travel smart and safe.</p>
+    </div>
+    <div class="tipgrid">
+      <div class="tcard"><div class="ic">🪂</div><h4>Real skydiving — the standout</h4><p>This is the one place on your shortlist where skydiving is <b>genuinely easy &amp; real</b>: <b>Skydive Mauritius</b> runs tandem jumps from ~10,000ft over the north lagoons — that classic photo of you falling above a turquoise reef. It runs <b>year-round, weather permitting</b>, and dry winter air actually helps. Book a morning slot.</p></div>
+      <div class="tcard flag"><div class="ic">🌬️</div><h4>Winter sun, with a breeze</h4><p>Late June is Mauritius' <b>austral winter / dry season</b> — <b>sunny and low-rain, but cooler (~24°C days, ~18°C nights) and windy on the south &amp; east coast.</b> Brilliant for activities and hiking; just favour <b>west/north lagoons</b> for calm water, pack a light layer for evenings, and do water stuff in the morning.</p></div>
+      <div class="tcard"><div class="ic">🐠</div><h4>Snorkelling that delivers</h4><p>Proper tropical reef this time: <b>Blue Bay Marine Park</b> (SE), <b>Trou aux Biches</b> (N) and <b>Île aux Cerfs</b> (E) have warm, reef-protected lagoons with good winter visibility. On windy days the sheltered west/north sites are the safe bet — your boat crew will steer you right.</p></div>
+      <div class="tcard flag"><div class="ic">🏍️</div><h4>Quad: go to La Vallée</h4><p>Small honest heads-up: <b>Casela park's quad-biking is currently suspended.</b> So for your quad-bike fix, head to <b>La Vallée des Couleurs</b> — which also has one of the island's <b>longest ziplines (3km+)</b> and a Nepalese bridge — or book a dedicated forest/4x4 quad operator. Casela's still great for the ziplines &amp; safari.</p></div>
+      <div class="tcard"><div class="ic">🛕</div><h4>Five cultures, one island</h4><p>Mauritius is a genuine <b>melting pot</b> — Hindu, Creole, Muslim, Chinese &amp; French all woven together (you'll hear Creole, French &amp; English in one sentence). At <b>Grand Bassin</b> &amp; temples, <b>dress modestly &amp; remove shoes</b>; <b>Le Morne</b> is a moving slavery-heritage site. They drive on the <b>left</b>; currency is the rupee.</p></div>
+      <div class="tcard flag"><div class="ic">🐬</div><h4>Solo safety & the dolphins</h4><p>Mauritius is <b>very safe and easy</b> for solo women — friendly, English-speaking, simple taxis &amp; tours. One ethical note: the <b>Tamarin "swim with wild dolphins"</b> trips can crowd &amp; stress the pods — if you go, pick a <b>responsible, no-chase, observe-first operator</b>, or simply watch from the boat.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="folk"></div>
+<footer>
+  <div class="container">
+    <h4>The intel behind the plan</h4>
+    <p>Operators, sights and routes pulled from these sources — book direct via the links on each day.</p>
+    <div class="srcs">
+      <a href="https://aml.mru.aero/index.php/ssr-international" target="_blank" rel="noopener">SSR Airport (MRU)</a>
+      <a href="https://skydivemauritius.com/" target="_blank" rel="noopener">Skydive Mauritius</a>
+      <a href="https://www.getyourguide.com/blue-bay-mauritius-l189535/blue-bay-blue-bay-glass-bottom-boat-visit-and-snorkeling-t515764/" target="_blank" rel="noopener">Blue Bay snorkel</a>
+      <a href="https://www.getyourguide.com/mauritius-l2105/full-day-cruise-to-ile-aux-cerfs-with-bbq-lunch-included-t136559/" target="_blank" rel="noopener">Île aux Cerfs catamaran</a>
+      <a href="https://www.getyourguide.com/trou-aux-biches-l145280/mauritius-trou-aux-biches-snorkeling-tour-t1095406/" target="_blank" rel="noopener">Trou aux Biches snorkel</a>
+      <a href="https://caselaparks.com/" target="_blank" rel="noopener">Casela (ziplines &amp; safari)</a>
+      <a href="https://vallepark.com/" target="_blank" rel="noopener">La Vallée des Couleurs (zip &amp; quad)</a>
+      <a href="https://www.trekkingmauritius.com/tour/canyoning-tamarind-falls/" target="_blank" rel="noopener">Tamarind Falls canyoning</a>
+      <a href="https://www.getyourguide.com/mauritius-l2105/parasailing-tc69/" target="_blank" rel="noopener">Parasailing</a>
+      <a href="https://www.getyourguide.com/mauritius-l2105/cooking-classes-tc107/" target="_blank" rel="noopener">Creole cooking class</a>
+      <a href="https://aapravasi.govmu.org/aapravasi/?page_id=816" target="_blank" rel="noopener">Aapravasi Ghat (UNESCO)</a>
+      <a href="https://whc.unesco.org/en/list/1259/" target="_blank" rel="noopener">Le Morne (UNESCO)</a>
+      <a href="https://mauritiusattractions.com/ganga-talao-grand-bassin-mauritius-i-339.html" target="_blank" rel="noopener">Grand Bassin (Ganga Talao)</a>
+      <a href="https://chamarel7colouredearth.com/" target="_blank" rel="noopener">Chamarel Seven Coloured Earth</a>
+      <a href="https://ssrbg.govmu.org/ssrbg/" target="_blank" rel="noopener">Pamplemousses Garden</a>
+    </div>
+    <p class="disclaim">Itinerary built June 2026 as a gift, coast-based with island day-trips. Prices, schedules and conditions change — confirm everything when you book, especially the skydive (weather), catamaran/snorkel sea conditions, and adventure-park activity availability (Casela quad was suspended at build time). Winter water sports favour calmer west/north sites; keep mornings for the sea. Travel insurance with skydiving / water-sports cover is a must.</p>
+    <p class="sign">The one island where your whole wishlist comes true. Go fly, go snorkel, eat everything. — with love 🌈</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+
+const TAGS = {
+  culture:{label:"Culture",c:"var(--tag-culture)"},
+  food:{label:"Food",c:"var(--tag-food)"},
+  adrenaline:{label:"Adrenaline",c:"var(--tag-adrenaline)"},
+  snorkel:{label:"Snorkel & reef",c:"var(--tag-snorkel)"},
+  nature:{label:"Nature",c:"var(--tag-nature)"},
+  chill:{label:"Chill",c:"var(--tag-chill)"},
+  travel:{label:"Travel",c:"var(--tag-travel)"},
+};
+
+const ACTS = [
+  { id:"act1", num:"I", title:"The Lagoon", meta:"Jun 26–27 · settle in",
+    days:[
+    { d:26, wd:"Fri", mo:"Jun", loc:"MRU → the coast", emoji:"🛬", title:"Land in the Indian Ocean",
+      tags:["travel","chill"],
+      blurb:"Fly into SSR airport (MRU) in the south-east and transfer to your coast base. Drop the bags, feel the warm winter air, and let the island slow you down.",
+      moves:[
+        {i:"🚕",t:"Transfer to a <b>north or west-coast base</b> (Grand Baie / Trou aux Biches / Flic en Flac) — calm lagoons, good for snorkelling and close to the skydive zone."},
+        {i:"🌅",t:"Sunset stroll on the beach, toes in the lagoon, a first rum punch to mark the start."},
+        {i:"🍛",t:"Easy first dinner: a Creole table d'hôte or a street-food <b>dholl puri</b> — the island's beloved snack."},
+      ],
+      tip:"They drive on the <b>left</b>, currency is the <b>rupee</b>, and English &amp; French are everywhere. A local SIM/eSIM at the airport keeps you connected for booking day-trips.",
+      links:[{t:"SSR Airport (MRU)",u:"https://aml.mru.aero/index.php/ssr-international"}] },
+
+    { d:27, wd:"Sat", mo:"Jun", loc:"Lagoon & reef", emoji:"🐠", title:"Snorkel the coral lagoons",
+      tags:["snorkel","chill"],
+      blurb:"Ease in with the island's signature: warm, reef-protected lagoons full of colour. Pick your coast and slip in.",
+      moves:[
+        {i:"🤿",t:"<b>Blue Bay Marine Park</b> (glass-bottom + snorkel) in the SE, or a <b>full-day Île aux Cerfs catamaran</b> with snorkel stops, BBQ lunch and a waterfall — your call on the vibe."},
+        {i:"🏖️",t:"Between dips, laze on the sand and swim the calm shallows — winter water's still a comfy ~24°C."},
+        {i:"🍤",t:"Sundowner and seafood back at base — plan the adrenaline days ahead."},
+      ],
+      tip:"In winter the <b>west &amp; north lagoons stay calmest</b> (the SE can be breezy) — and mornings beat the afternoon wind. Bring reef-safe sunscreen and a rash vest.",
+      links:[{t:"Blue Bay snorkel",u:"https://www.getyourguide.com/blue-bay-mauritius-l189535/blue-bay-blue-bay-glass-bottom-boat-visit-and-snorkeling-t515764/"},{t:"Île aux Cerfs catamaran",u:"https://www.getyourguide.com/mauritius-l2105/full-day-cruise-to-ile-aux-cerfs-with-bbq-lunch-included-t136559/"},{t:"Trou aux Biches snorkel",u:"https://www.getyourguide.com/trou-aux-biches-l145280/mauritius-trou-aux-biches-snorkeling-tour-t1095406/"}] },
+  ]},
+
+  { id:"act2", num:"II", title:"Sky &amp; jungle", meta:"Jun 28–29 · adrenaline",
+    days:[
+    { d:28, wd:"Sun", mo:"Jun", loc:"North lagoons", emoji:"🪂", title:"Skydive over the turquoise",
+      tags:["adrenaline","snorkel"],
+      blurb:"The bucket-list day, and the reason Mauritius wins your wishlist: a real tandem skydive above a reef lagoon, then a calmer flight over the water.",
+      moves:[
+        {i:"🛩️",t:"<b>Skydive Mauritius</b> — tandem from ~10,000ft over the north/north-east lagoons, ~40 seconds of freefall above water so blue it doesn't look real. No experience needed."},
+        {i:"🪁",t:"Add a <b>parasail</b> over the lagoon for a gentler second flight (and the photos), or just decompress on the beach replaying the jump."},
+        {i:"🥂",t:"Celebrate properly tonight — you jumped out of a plane over the Indian Ocean."},
+      ],
+      tip:"Book the <b>earliest slot</b> — winter mornings are clearest and least windy, and it leaves the day spare if weather bumps your jump. Don't dive (scuba) within 24 hrs of the skydive's altitude change.",
+      links:[{t:"Skydive Mauritius",u:"https://skydivemauritius.com/"},{t:"Parasailing",u:"https://www.getyourguide.com/mauritius-l2105/parasailing-tc69/"}] },
+
+    { d:29, wd:"Mon", mo:"Jun", loc:"La Vallée des Couleurs", emoji:"🪢", title:"Zipline, quad & jungle waterfalls",
+      tags:["adrenaline","nature"],
+      blurb:"An inland adventure day in the green south — long ziplines, quad trails and (for the keen) canyoning down waterfalls.",
+      moves:[
+        {i:"🪢",t:"<b>La Vallée des Couleurs</b> — fly one of the island's <b>longest ziplines (3km+)</b>, cross a 350m Nepalese bridge, and see its own coloured-earth dunes."},
+        {i:"🏍️",t:"<b>Quad / ATV trails</b> through the reserve (this is where to get your quad fix, since Casela's is paused) — or swap in <b>Casela</b> for ziplines + a wildlife safari."},
+        {i:"💦",t:"For the truly game: <b>canyoning at Tamarind Falls (7 Cascades)</b> — abseiling and jumping down a chain of jungle waterfalls."},
+      ],
+      tip:"Wear trainers you don't mind getting muddy and quick-dry clothes. Book the zipline/quad combo ahead — and confirm quad availability when you reserve.",
+      links:[{t:"La Vallée des Couleurs",u:"https://vallepark.com/"},{t:"Casela (zip & safari)",u:"https://caselaparks.com/"},{t:"Tamarind Falls canyoning",u:"https://www.trekkingmauritius.com/tour/canyoning-tamarind-falls/"}] },
+  ]},
+
+  { id:"act3", num:"III", title:"Five cultures", meta:"Jun 30 – Jul 2 · flavour &amp; farewell",
+    days:[
+    { d:30, wd:"Tue", mo:"Jun", loc:"Chamarel & Grand Bassin", emoji:"🌈", title:"Sacred lake & seven-coloured earth",
+      tags:["culture","nature","chill"],
+      blurb:"The island's soul, in one scenic day through the south-west highlands — a Hindu pilgrimage lake and a geological wonder.",
+      moves:[
+        {i:"🛕",t:"<b>Grand Bassin (Ganga Talao)</b> — a sacred crater lake ringed by Hindu temples and giant statues, the spiritual heart of Mauritius. Quiet, moving, beautiful."},
+        {i:"🌈",t:"<b>Chamarel</b> — the surreal <b>Seven Coloured Earth</b> dunes and the thundering <b>Chamarel Waterfall</b>, plus a rum distillery to taste the island's cane spirit."},
+        {i:"🏞️",t:"Drive the <b>Black River Gorges</b> viewpoints on the way — endemic forest and big island panoramas."},
+      ],
+      tip:"At Grand Bassin <b>dress modestly and remove shoes</b> at the temples. Go to Chamarel mid-morning for the best colour in the earth. Add <b>Le Morne</b> (UNESCO) if you want the powerful slavery-heritage story.",
+      links:[{t:"Grand Bassin (Ganga Talao)",u:"https://mauritiusattractions.com/ganga-talao-grand-bassin-mauritius-i-339.html"},{t:"Chamarel Seven Coloured Earth",u:"https://chamarel7colouredearth.com/"},{t:"Le Morne (UNESCO)",u:"https://whc.unesco.org/en/list/1259/"}] },
+
+    { d:1, wd:"Wed", mo:"Jul", loc:"Port Louis", emoji:"🍛", title:"Cook Creole & roam the capital",
+      tags:["food","culture"],
+      blurb:"Your 'immerse in local culture' day — hands in the spice mix, then the buzzing, history-soaked capital.",
+      moves:[
+        {i:"🍛",t:"<b>Mauritian Creole cooking class</b> — learn the island's fusion of Indian, Creole, Chinese &amp; French flavours (often with a market visit first), then feast on what you made."},
+        {i:"🧺",t:"Explore <b>Port Louis</b> — the <b>Central Market</b> (spices, fruit, street food), the waterfront, and <b>Aapravasi Ghat</b>, the UNESCO site where indentured history began."},
+        {i:"🥟",t:"Graze the city's legendary street food — gateaux piments, boulettes, a fresh sugarcane juice."},
+      ],
+      tip:"Port Louis is liveliest (and hottest) midday — start the market early. The cooking class is the warmest window into island life; book a small-group one a few days ahead.",
+      links:[{t:"Creole cooking class",u:"https://www.getyourguide.com/mauritius-l2105/cooking-classes-tc107/"},{t:"Central Market & Aapravasi Ghat",u:"https://aapravasi.govmu.org/aapravasi/?page_id=816"}] },
+
+    { d:2, wd:"Thu", mo:"Jul", loc:"Island → MRU", emoji:"✈️", title:"Gardens, a last swim & home",
+      tags:["chill","nature","travel"],
+      blurb:"A gentle finish — a famous garden or a final lagoon swim, depending on your flight time, then the short hop to the airport.",
+      moves:[
+        {i:"🌿",t:"Wander the <b>Pamplemousses Botanical Garden</b> — giant water lilies, the talipot palms, centuries of island history in one green oasis."},
+        {i:"🏊‍♀️",t:"Or just one more <b>lagoon swim</b> and a slow beach breakfast to close the trip."},
+        {i:"✈️",t:"Transfer to <b>MRU</b> and fly home — sun-warmed, sky-high, and full of curry and rum."},
+      ],
+      tip:"MRU is in the south-east, so leave a comfortable buffer from a north/west base (~1 hr+). Pick up vanilla, tea or rum at the airport if you didn't en route.",
+      links:[{t:"Pamplemousses Garden",u:"https://ssrbg.govmu.org/ssrbg/"},{t:"SSR Airport (MRU)",u:"https://aml.mru.aero/index.php/ssr-international"}] },
+  ]},
+];
+
+function dayHTML(day){
+  const tags = day.tags.map(t=>`<span class="tag" style="background:${TAGS[t].c}">${TAGS[t].label}</span>`).join("");
+  const moves = day.moves.map(m=>`<div class="move"><div class="mi">${m.i}</div><div class="mt">${m.t}</div></div>`).join("");
+  const links = (day.links||[]).map(l=>`<a class="blink" href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`).join("");
+  return `<article class="day" data-tags="${day.tags.join(' ')}">
+    <div class="day-top">
+      <div class="daynum"><div class="d">${day.d}</div><div class="wd">${day.wd}</div><div class="mo">${day.mo}</div></div>
+      <div class="day-headtext">
+        <div class="day-loc">📍 ${day.loc}</div>
+        <h4>${day.emoji} ${day.title}</h4>
+        <div class="blurb">${day.blurb}</div>
+        <div class="tags">${tags}</div>
+      </div>
+    </div>
+    <div class="moves">${moves}</div>
+    <div class="day-foot">
+      <div class="tip">💡 <b>Pro move:</b> ${day.tip}</div>
+      ${links?`<div class="blinks">${links}</div>`:""}
+    </div>
+  </article>`;
+}
+function actHTML(act){
+  return `<div class="act" id="${act.id}">
+    <div class="act-banner"><span class="num">${act.num}</span><h3>${act.title}</h3><span class="meta">${act.meta}</span></div>
+    ${act.days.map(dayHTML).join("")}
+  </div>`;
+}
+$("#acts").innerHTML = ACTS.map(actHTML).join("");
+
+const active = new Set();
+function applyFilter(){
+  document.querySelectorAll(".day").forEach(d=>{
+    const tags = d.dataset.tags.split(" ");
+    const show = active.size===0 || tags.some(t=>active.has(t));
+    d.classList.toggle("hide", !show);
+  });
+  document.querySelectorAll(".act").forEach(a=>{
+    const anyVisible = a.querySelector(".day:not(.hide)");
+    a.style.display = anyVisible ? "" : "none";
+  });
+}
+$("#filters").addEventListener("click", e=>{
+  const chip = e.target.closest(".chip"); if(!chip) return;
+  const tag = chip.dataset.tag;
+  if(tag==="all"){ active.clear(); }
+  else { active.has(tag) ? active.delete(tag) : active.add(tag); }
+  document.querySelectorAll(".chip").forEach(c=>{
+    if(c.dataset.tag==="all") c.classList.toggle("off", active.size!==0);
+    else c.classList.toggle("off", active.size!==0 && !active.has(c.dataset.tag));
+  });
+  applyFilter();
+});
+
+const CHECKS = [
+  {id:"flights", t:"Flights to Mauritius (MRU)", s:"Long-haul from the UK (often via Gulf hubs). Book early for the dry season.", urgent:true},
+  {id:"base", t:"Coast base (N/W) — 6 nights", s:"Grand Baie / Trou aux Biches / Flic en Flac = calm lagoons + near the skydive.", urgent:true},
+  {id:"skydive", t:"Skydive Mauritius — Jun 28", s:"The headline. Book the earliest morning slot; weather-dependent.", urgent:true},
+  {id:"snorkel", t:"Snorkel trip (Blue Bay / Île aux Cerfs)", s:"Reef lagoons. Morning + west/north sites = calmest in winter.", urgent:false},
+  {id:"vallee", t:"La Vallée zipline + quad — Jun 29", s:"Quad runs here (Casela's is paused). Book the combo ahead.", urgent:false},
+  {id:"cooking", t:"Creole cooking class — Jul 1", s:"The culture highlight — small-group, often with a market visit.", urgent:false},
+  {id:"chamarel", t:"Chamarel + Grand Bassin — Jun 30", s:"Seven-coloured earth + sacred lake. Modest dress at the temples.", urgent:false},
+  {id:"car", t:"Hire car or driver", s:"Drives on the LEFT. A car/driver makes the island day-trips easy solo.", urgent:false},
+  {id:"layer", t:"Pack a light warm layer", s:"Winter evenings & boats can be cool/breezy (~18°C nights).", urgent:false},
+  {id:"insurance", t:"Travel insurance (skydive + watersports)", s:"Must cover skydiving, ziplining, canyoning & boat trips.", urgent:true},
+  {id:"parasail", t:"Parasailing (optional add-on)", s:"Gentle lagoon flight — pair it with a beach day.", urgent:false},
+  {id:"sim", t:"Local eSIM/SIM at airport", s:"Handy for booking day-trips & maps on the road.", urgent:false},
+];
+const SKEY = "mauritius26.checks";
+let done = {};
+try{ done = JSON.parse(localStorage.getItem(SKEY)) || {}; }catch(e){ done = {}; }
+function renderChecks(){
+  $("#checklist").innerHTML = CHECKS.map(c=>`
+    <div class="check ${done[c.id]?'done':''}" data-id="${c.id}">
+      <div class="box">✓</div>
+      <div class="ct"><b>${c.t}</b><span>${c.s}</span>${c.urgent?'<div class="urgent">⚠ SORT EARLY</div>':''}</div>
+    </div>`).join("");
+  const n = CHECKS.filter(c=>done[c.id]).length;
+  $("#progBar").style.width = Math.round(n/CHECKS.length*100)+"%";
+  $("#progLabel").textContent = `${n} of ${CHECKS.length} sorted` + (n===CHECKS.length ? " — you're ready to fly 🦤" : "");
+}
+$("#checklist").addEventListener("click", e=>{
+  const el = e.target.closest(".check"); if(!el) return;
+  const id = el.dataset.id; done[id] = !done[id];
+  try{ localStorage.setItem(SKEY, JSON.stringify(done)); }catch(e){}
+  renderChecks();
+});
+renderChecks();
+
+const links = [...document.querySelectorAll(".navlink")];
+const ids = ["act1","act2","act3","book","tips"];
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      links.forEach(l=>l.classList.toggle("on", l.getAttribute("href")==="#"+en.target.id));
+    }
+  });
+},{rootMargin:"-45% 0px -50% 0px"});
+ids.forEach(id=>{ const el=document.getElementById(id); if(el) io.observe(el); });
+})();
+</script>
+</body>
+</html>
